@@ -155,24 +155,58 @@
     render();
   }
 
+  const projects = new Map([['payroll', payroll], ['catalog', catalog], ['ml', ml]]);
+  function openDemo(id) {
+    get('demo-title').textContent = get(id).querySelector('h3').textContent;
+    get('demo-label').textContent = id === 'ml' ? 'Model walkthrough' : 'Interactive example';
+    get('stage').replaceChildren(get(id + '-demo').content.cloneNode(true));
+    get('source').href = get(id).querySelector('a').href;
+    get('disclaimer').textContent = id === 'catalog' ? 'Fictional books. Search runs in this browser.' : 'Local simulation only. No payments are sent.';
+    projects.get(id)();
+    if (!dialog.open) dialog.showModal();
+    dialog.scrollTop = 0;
+  }
+
+  let previousHash = '#work';
   for (const button of document.querySelectorAll('[data-open]')) {
     button.onclick = () => {
+      previousHash = location.hash;
       const id = button.dataset.open;
-      get('demo-title').textContent = get(id).querySelector('h3').textContent;
-      get('demo-label').textContent = id === 'ml' ? 'Model walkthrough' : 'Interactive example';
-      get('stage').replaceChildren(get(id + '-demo').content.cloneNode(true));
-      get('source').href = get(id).querySelector('a').href;
-      get('disclaimer').textContent = id === 'catalog' ? 'Fictional books. Search runs in this browser.' : 'Local simulation only. No payments are sent.';
-      ({payroll, catalog, ml})[id]();
-      dialog.showModal();
-      dialog.scrollTop = 0;
+      history.replaceState(null, '', '#demo-' + id);
+      openDemo(id);
     };
   }
-  get('dismiss').onclick = () => dialog.close();
+
+  function followLink() {
+    const id = location.hash.slice('#demo-'.length);
+    if (!location.hash.startsWith('#demo-') || !projects.has(id)) {
+      if (dialog.open) dismiss();
+      return;
+    }
+    previousHash = '#work';
+    document.querySelector('[data-filter="all"]').click();
+    get(id).scrollIntoView({ block: 'center', behavior: 'instant' });
+    get(id).querySelector('button').focus({preventScroll: true});
+    openDemo(id);
+  }
+  get('dismiss').onclick = dismiss;
+  dialog.oncancel = event => {
+    event.preventDefault();
+    dismiss();
+  };
   dialog.onclick = event => {
     const rect = dialog.getBoundingClientRect();
     if (event.target === dialog && (event.clientX < rect.left || event.clientX > rect.right ||
-        event.clientY < rect.top || event.clientY > rect.bottom)) dialog.close();
+        event.clientY < rect.top || event.clientY > rect.bottom)) dismiss();
   };
-  dialog.onclose = () => get('stage').replaceChildren();
+  // Clean up synchronously. A queued close event could otherwise clear a new deep link.
+  function dismiss() {
+    dialog.close();
+    get('stage').replaceChildren();
+    if (location.hash.startsWith('#demo-')) {
+      history.replaceState(null, '', location.pathname + location.search + previousHash);
+    }
+  }
+  window.addEventListener('hashchange', followLink);
+  followLink();
 })();

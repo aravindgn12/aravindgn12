@@ -41,9 +41,11 @@ nav .icon-button{margin:0 -17px 0 -5px}
 .button{justify-content:center;gap:11px;font-weight:750;font-size:.91rem;line-height:1.35;min-height:50px;border-radius:10px;padding:13px 21px;border:1px solid transparent}
 .outlined{border-color:var(--border);color:var(--ink);background:color-mix(in srgb,var(--panel) 60%,transparent)}
 .outlined:hover:not(:disabled){border-color:var(--accent)}
-.github{min-height:39px;gap:9px;padding:10px 15px;border-radius:9px;font-size:.86rem}
-.github svg:last-child{width:14px;height:14px}
-.github svg:first-child{width:17px;height:17px}
+.connect{width:fit-content;margin-top:23px;color:var(--accent)}
+.social+.social{margin-left:-22px}
+.social{min-height:39px;gap:9px;padding:10px 15px;border-radius:9px;font-size:.86rem}
+.social svg:last-child{width:14px;height:14px}
+.social svg:first-child{width:17px;height:17px}
 .primary{background:var(--button);color:#07182d;box-shadow:0 4px 24px #2ab4ff14}
 .primary:hover:not(:disabled){background:#acf1ff;color:#061127;transform:translateY(-2px)}
 .hero{isolation:isolate;position:relative;overflow:hidden;border-bottom:1px solid var(--border);background:radial-gradient(ellipse 55% 80% at 77% 47%,var(--halo),transparent)}
@@ -98,7 +100,7 @@ h3{font-size:clamp(1.3rem,1.75vw,1.55rem);font-weight:650}
 .about .text-link{margin-top:22px}
 footer{border-top:1px solid var(--border);font-size:.85rem}
 footer .wrap{padding:30px 0;gap:18px;flex-wrap:wrap}
-footer a:first-of-type{margin-left:auto;margin-right:18px}
+footer a:first-of-type{margin-left:auto}
 body:has(dialog[open]){overflow:hidden}
 dialog{color:var(--ink);background:var(--panel);width:min(610px,94vw);max-width:94vw;max-height:90dvh;overscroll-behavior:contain;border:1px solid var(--border);border-radius:21px;padding:0;box-shadow:0 25px 120px #0006}
 dialog::backdrop{background:#030715bd;backdrop-filter:blur(8px)}
@@ -141,18 +143,18 @@ input{width:100%;padding:12px 15px;border:1px solid var(--border);border-radius:
   .section-head{align-items:flex-start;flex-direction:column}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}
   .hero-inner{min-height:455px;padding-block:50px}.lead{max-width:93%}
   h1{font-size:5.3vw}.actions{gap:9px}.button{font-size:.83rem;padding:12px 15px;gap:7px}
-  nav{gap:24px}.github{padding:9px 13px}
+  nav{gap:22px}.social+.social{margin-left:-14px}.social{padding:9px 13px}
 }
 @media(max-width:680px){
   .topbar{min-height:67px}.brand{font-size:1.03rem;gap:6px}.brand img{width:27px}
-  nav{font-size:.79rem;gap:17px}nav .icon-button{margin:0 -10px}
-  .github{border:0;background:none;padding:4px}.github span,.github svg:last-child{display:none}
-  .github svg:first-child{width:20px;height:20px}.wrap{width:89%}
+  nav{font-size:.79rem;gap:12px}.social+.social{margin-left:-6px}nav .icon-button{margin:0 -10px}
+  .social{border:0;background:none;padding:4px}.social span,.social svg:last-child{display:none}
+  .social svg:first-child{width:20px;height:20px}.wrap{width:89%}
   .hero-inner{display:block;padding:54px 0 0}.introduction{width:100%;position:relative}
   h1{font-size:clamp(2rem,9.55vw,3.75rem);margin:20px 0 16px}
   .lead{font-size:.96rem;max-width:100%}.introduction .eyebrow{font-size:.6rem;letter-spacing:.08em}
   .line{width:18px;margin-right:8px}.actions{margin-top:22px}
-  .button:not(.github){min-height:45px;padding:11px 14px}
+  .button:not(.social){min-height:45px;padding:11px 14px}
   .art{position:relative;right:auto;width:110%;margin:0 -5%;height:clamp(285px,75vw,390px)}
   .art-controls{right:5%;bottom:14px}.art-controls>span{display:none}
   .projects{padding-block:45px 53px}.section-head{gap:18px;margin-bottom:22px}
@@ -165,8 +167,12 @@ input{width:100%;padding:12px 15px;border:1px solid var(--border);border-radius:
   #books summary span{display:block;margin-left:18px}
   .dialog-foot{font-size:.72rem}#stage .actions .button{font-size:.8rem;padding:10px}
 }
+@media(max-width:412px){
+  .brand{font-size:0;gap:0}
+  footer .wrap{gap:12px}footer a{font-size:.76rem}
+}
 @media(max-width:380px){
-  .brand{font-size:0;gap:0}.button:not(.github){padding:10px;font-size:.76rem}
+  .button:not(.social){padding:10px;font-size:.76rem}
   .tabs button{font-size:.7rem;padding:8px}.content{padding:18px}
 }
 @media(prefers-reduced-motion:reduce){
