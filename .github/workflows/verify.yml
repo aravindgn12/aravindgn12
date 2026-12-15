@@ -13,7 +13,10 @@ jobs:
           import pathlib, re, xml.etree.ElementTree as ET
           readme = pathlib.Path("README.md").read_text()
           assets = re.findall(r'\]\((docs/[^)]+\.svg)\)', readme)
-          assert len(set(assets)) == 10
+          assert {"docs/header.svg", "docs/visit.svg", "docs/linkedin.svg"} <= set(assets)
+          for project in ["payroll", "catalog", "ml"]:
+              assert f"#demo-{project})" in readme
+          assert "https://www.linkedin.com/in/aravind-nurandayyanmath" in readme
           for asset in assets:
               root = ET.parse(asset).getroot()
               assert root.tag == "{http://www.w3.org/2000/svg}svg"

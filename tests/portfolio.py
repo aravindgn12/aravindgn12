@@ -26,7 +26,11 @@ def check(page, url):
     assert page.get_attribute("html", "data-theme") == "light"
     page.click("#theme")
 
+    linkedin = "https://www.linkedin.com/in/aravind-nurandayyanmath"
+    for section in ["nav", "#about", "footer"]:
+        assert page.locator(f'{section} a[href="{linkedin}"]').is_visible()
     page.click(".hero [data-open=payroll]")
+    assert page.url.endswith("#demo-payroll")
     assert page.evaluate("document.querySelector('dialog').scrollWidth <= document.querySelector('dialog').clientWidth")
     for amount, votes in [(1, 1), (1000000, 1), (1000001, 2), (2499999, 2), (2500000, 3)]:
         page.fill("#amount", str(amount))
@@ -77,6 +81,13 @@ def check(page, url):
     page.click("#lesson button:first-child")
     assert "EfficientNetB3" in page.inner_text("#lesson")
     page.click("#dismiss")
+    for project, control in [("payroll", "#amount"), ("catalog", "#query"), ("ml", "#vision")]:
+        page.goto(url + "#demo-" + project)
+        page.wait_for_selector(control)
+        page.click("#dismiss")
+        page.wait_for_url("**/#work")
+    page.goto(url + "#about")
+    assert not page.is_visible("#demo")
     assert not errors, errors
 
 

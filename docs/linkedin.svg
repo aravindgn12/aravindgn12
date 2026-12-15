@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Connect on LinkedIn" width="212" height="42" viewBox="0 0 212 42">
+  <rect width="212" height="42" rx="9" fill="#17315c"/>
+  <g transform="translate(10 9)" color="#e7f5ff"><path fill="currentColor" stroke="none" d="M4 2h16q2 0 2 2v16q0 2-2 2H4q-2 0-2-2V4q0-2 2-2Zm1.1 7.5v9.4h3V9.5Zm1.5-4.8a1.75 1.75 0 1 0 0 3.5 1.75 1.75 0 1 0 0-3.5Zm3.6 4.8v9.4h3v-4.7q0-2.3 1.8-2.3 1.6 0 1.6 2.3v4.7h3v-5.5q0-4.2-3.6-4.2-1.9 0-2.9 1.6V9.5Z" fill-rule="evenodd"/></g>
+  <text x="41" y="26" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#e7f5ff">Connect on LinkedIn</text>
+  <path d="M185 26l10-10m-8 0h8v8" fill="none" stroke="#e7f5ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
