@@ -4,6 +4,8 @@
 
 I build full-stack applications in Java and TypeScript, and explore machine learning in Python. My projects focus on questions I can test. Who can approve a payroll batch? What happens if a database write fails? Can a translation model see the next character too soon?
 
+[**Explore my interactive portfolio →**](https://aravindgn12.github.io/aravindgn12/) · Try the approval simulator, search a sample catalog or step through an ML model.
+
 ## Selected work
 
 [![Payroll Approval Portal · React, Spring Boot and PostgreSQL](docs/payroll.svg)](https://github.com/aravindgn12/payroll-approval-portal)

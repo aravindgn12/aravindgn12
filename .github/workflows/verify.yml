@@ -19,3 +19,8 @@ jobs:
               assert root.tag == "{http://www.w3.org/2000/svg}svg"
               assert "viewBox" in root.attrib
           PY
+      - name: Exercise the interactive portfolio in Chrome
+        run: |
+          python3 -m venv "$RUNNER_TEMP/site-check"
+          "$RUNNER_TEMP/site-check/bin/pip" install playwright==1.55.0
+          "$RUNNER_TEMP/site-check/bin/python" tests/portfolio.py
